@@ -1,11 +1,11 @@
 /*
- * Launcher Driver - 2.2
+ * USB Missle Launcher Driver - 1.0
  *
  * Copyright (C) 2001-2004 Greg Kroah-Hartman (greg@kroah.com)
  *
- *	This program is free software; you can redistribute it and/or
- *	modify it under the terms of the GNU General Public License as
- *	published by the Free Software Foundation, version 2.
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License as
+ * published by the Free Software Foundation, version 2.
  *
  * This driver is based on the 2.6.3 version of drivers/usb/usb-skeleton.c
  * but has been rewritten to be easier to read and use.
@@ -162,7 +162,8 @@ static int launcher_flush(struct file *file, fl_owner_t id)
 	return res;
 }
 
-static void launcher_read_bulk_callback(struct urb *urb)
+// not used, but more effort to delete than to ignore
+static void skel_read_bulk_callback(struct urb *urb)
 {
 	struct usb_launcher *dev;
 
@@ -188,7 +189,8 @@ static void launcher_read_bulk_callback(struct urb *urb)
 	complete(&dev->bulk_in_completion);
 }
 
-static int launcher_do_read_io(struct usb_launcher *dev, size_t count)
+// not used, but more effort to delete than to ignore
+static int skel_do_read_io(struct usb_skel *dev, size_t count)
 {
 	int rv;
 
@@ -222,7 +224,8 @@ static int launcher_do_read_io(struct usb_launcher *dev, size_t count)
 	return rv;
 }
 
-static ssize_t laucher_read(struct file *file, char *buffer, size_t count,
+// not used, but more effort to delete than to ignore
+static ssize_t skel_read(struct file *file, char *buffer, size_t count,
 			 loff_t *ppos)
 {
 	struct usb_launcher *dev;
@@ -350,7 +353,8 @@ exit:
 	return rv;
 }
 
-static void launcher_write_bulk_callback(struct urb *urb)
+// not used, but more effort to delete than to ignore
+static void skel_write_bulk_callback(struct urb *urb)
 {
 	struct usb_launcher *dev;
 
