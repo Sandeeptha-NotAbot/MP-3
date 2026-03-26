@@ -1,5 +1,5 @@
 /*
- * USB Missle Launcher Driver - 1.0
+ * Launcher Driver - 2.2
  *
  * Copyright (C) 2001-2004 Greg Kroah-Hartman (greg@kroah.com)
  *
@@ -162,8 +162,7 @@ static int launcher_flush(struct file *file, fl_owner_t id)
 	return res;
 }
 
-// not used, but more effort to delete than to ignore
-static void skel_read_bulk_callback(struct urb *urb)
+static void launcher_read_bulk_callback(struct urb *urb)
 {
 	struct usb_launcher *dev;
 
@@ -189,8 +188,7 @@ static void skel_read_bulk_callback(struct urb *urb)
 	complete(&dev->bulk_in_completion);
 }
 
-// not used, but more effort to delete than to ignore
-static int skel_do_read_io(struct usb_skel *dev, size_t count)
+static int launcher_do_read_io(struct usb_launcher *dev, size_t count)
 {
 	int rv;
 
@@ -224,8 +222,7 @@ static int skel_do_read_io(struct usb_skel *dev, size_t count)
 	return rv;
 }
 
-// not used, but more effort to delete than to ignore
-static ssize_t skel_read(struct file *file, char *buffer, size_t count,
+static ssize_t laucher_read(struct file *file, char *buffer, size_t count,
 			 loff_t *ppos)
 {
 	struct usb_launcher *dev;
@@ -353,8 +350,7 @@ exit:
 	return rv;
 }
 
-// not used, but more effort to delete than to ignore
-static void skel_write_bulk_callback(struct urb *urb)
+static void launcher_write_bulk_callback(struct urb *urb)
 {
 	struct usb_launcher *dev;
 
@@ -685,5 +681,5 @@ module_usb_driver(launcher_driver);
 
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR(DRIVER_AUTHORS);
-MODULE_DESCRIPTION(DRIVER_DESCRIPTION)
-`
+MODULE_DESCRIPTION(DRIVER_DESCRIPTION);
+
